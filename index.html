@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc nghiệm Tiếng Anh 9 PRO</title>
+
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0}
+.container{max-width:1000px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+h2{text-align:center}
+button{padding:10px 20px;border:none;border-radius:8px;background:#007bff;color:white;cursor:pointer}
+button:hover{background:#0056b3}
+.hidden{display:none}
+.correct{color:green}
+.wrong{color:red}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div id="start" class="card">
+<h2>Nhập thông tin</h2>
+<input id="name" placeholder="Họ tên"><br><br>
+<input id="class" placeholder="Lớp"><br><br>
+<button onclick="startQuiz()">Bắt đầu</button>
+</div>
+
+<div id="quiz" class="card hidden"></div>
+<div id="result" class="card hidden"></div>
+
+</div>
+
+<script>
+
+const API_URL = "YOUR_API_LINK";
+
+const questions = [
+{q:"He has a wide ___ of books.",a:["range","area","type","form"],c:0},
+{q:"She accomplished her goal ___ becoming a doctor.",a:["of","to","with","for"],c:0},
+{q:"I agree ___ help you.",a:["to","with","for","at"],c:0},
+{q:"He arrived ahead ___ time.",a:["of","to","with","for"],c:0},
+{q:"She applied ___ a job.",a:["for","to","in","with"],c:0},
+{q:"They argued ___ each other.",a:["with","to","for","about"],c:0},
+{q:"He asked ___ some help.",a:["for","to","with","at"],c:0},
+{q:"She asked me for permission ___ go out.",a:["to","for","with","about"],c:0},
+{q:"There are at ___ 20 students.",a:["least","most","best","all"],c:0},
+{q:"All information is at your ___.",a:["fingertips","hands","arms","legs"],c:0},
+{q:"Avoid ___ late.",a:["coming","come","to come","came"],c:0},
+{q:"She is able ___ swim.",a:["to","for","with","at"],c:0},
+{q:"He is able ___ speak English.",a:["to","for","with","at"],c:0},
+{q:"I was amazed ___ his talent.",a:["at","to","for","with"],c:0},
+{q:"She is busy ___ homework.",a:["doing","do","to do","did"],c:0},
+{q:"He is confident ___ his skills.",a:["about","in","for","with"],c:0},
+{q:"The table is covered ___ dust.",a:["with","by","in","on"],c:0},
+{q:"She is crazy ___ music.",a:["about","to","for","with"],c:0},
+{q:"He is determined ___ succeed.",a:["to","for","with","at"],c:0},
+{q:"This book is different ___ that one.",a:["from","to","with","about"],c:0},
+{q:"Water is essential ___ life.",a:["for","to","with","about"],c:0},
+{q:"Hanoi is famous ___ food.",a:["for","to","with","about"],c:0},
+{q:"The bottle is filled ___ water.",a:["with","in","on","about"],c:0},
+{q:"She is good ___ math.",a:["at","to","for","with"],c:0},
+{q:"Smoking is harmful ___ health.",a:["to","for","with","about"],c:0},
+{q:"This forest is home ___ many animals.",a:["to","for","with","about"],c:0},
+{q:"He is in charge ___ the project.",a:["of","to","for","with"],c:0},
+{q:"She is in a good ___.",a:["mood","feeling","sense","mind"],c:0},
+{q:"I am interested ___ music.",a:["in","to","for","with"],c:0},
+{q:"He is knowledgeable ___ science.",a:["about","to","for","with"],c:0},
+{q:"The bus is packed ___ people.",a:["with","to","for","about"],c:0},
+{q:"She is pleased ___ see you.",a:["to","for","with","about"],c:0},
+{q:"He is responsible ___ the task.",a:["for","to","with","about"],c:0},
+{q:"This area is rich ___ minerals.",a:["in","to","for","with"],c:0},
+{q:"This shirt is similar ___ mine.",a:["to","with","for","about"],c:0},
+{q:"I am thankful ___ you.",a:["to","for","with","about"],c:0},
+{q:"This knife is used ___ cutting.",a:["for","to","with","about"],c:0},
+{q:"She is well-known ___ her voice.",a:["for","to","with","about"],c:0},
+{q:"He is willing ___ help.",a:["to","for","with","about"],c:0},
+{q:"Try to block ___ noise.",a:["out","in","on","with"],c:0}
+];
+
+let student={};
+
+function startQuiz(){
+student.name=document.getElementById("name").value;
+student.cls=document.getElementById("class").value;
+
+if(!student.name || !student.cls){
+alert("Nhập đầy đủ thông tin!");
+return;
+}
+
+document.getElementById("start").classList.add("hidden");
+let quiz=document.getElementById("quiz");
+quiz.classList.remove("hidden");
+
+questions.forEach((q,i)=>{
+quiz.innerHTML+=`<p><b>${i+1}. ${q.q}</b></p>`+
+q.a.map((opt,j)=>`<label><input type='radio' name='q${i}' value='${j}'> ${opt}</label><br>`).join('');
+});
+
+quiz.innerHTML+=`<br><button onclick="submitQuiz()">Nộp bài</button>`;
+}
+
+function submitQuiz(){
+let score=0;
+let detail="";
+
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name=q${i}]:checked`);
+if(selected && selected.value==q.c){
+score++;
+detail+=`<p class='correct'>Câu ${i+1}: Đúng</p>`;
+}else{
+detail+=`<p class='wrong'>Câu ${i+1}: Sai (Đáp án: ${q.a[q.c]})</p>`;
+}
+});
+
+let point=(score/40*10).toFixed(1);
+
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("result").innerHTML=
+`<h2>Kết quả</h2>
+<p><b>${student.name}</b> - ${student.cls}</p>
+<p>Đúng: ${score}/40</p>
+<p>Điểm: ${point}</p>` + detail;
+
+sendData(student.name, student.cls, score, point);
+}
+
+function sendData(name, cls, score, point){
+fetch(API_URL,{
+method:"POST",
+body:JSON.stringify({
+name:name,
+class:cls,
+score:score,
+point:point
+})
+})
+.then(()=>console.log("Đã gửi điểm"))
+.catch(()=>alert("Lỗi gửi điểm!"));
+}
+
+</script>
+</body>
+</html>
